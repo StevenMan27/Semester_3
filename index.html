@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id" dir="ltr" data-theme="glacier-light" data-color-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Portal Materi &amp; Kuis Semester 3 | 8 Mata Kuliah &amp; Latihan Interaktif</title>
+    <meta
+      name="description"
+      content="Portal belajar statis Semester 3 mencakup 8 mata kuliah (105 minggu aktif), pemisahan tegas Teori dan Praktikum, unduhan modul asli langsung, kuis 5 level tanpa toleransi typo, 15 tema Liquid Glass, dan dukungan 100 bahasa dunia."
+    />
+    <meta name="author" content="Christian Steven Manurung" />
+    <meta name="theme-color" content="#F8FAFC" />
+
+    <!-- Favicon & App Icon -->
+    <link rel="icon" type="image/jpeg" href="%BASE_URL%images/logo-s3-primary.jpg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%images/logo-s3-primary.jpg" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Portal Semester 3" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Portal Materi &amp; Kuis Semester 3" />
+    <meta
+      property="og:description"
+      content="Akses terstruktur 8 mata kuliah Semester 3 (105 minggu aktif), arahan praktikum per sesi, unduhan file modul asli, kuis 5 level anti-typo, 15 tema warna Liquid Glass, dan 100 bahasa LTR/RTL."
+    />
+    <meta property="og:url" content="https://StevenMan27.github.io/Semester_3/" />
+    <meta property="og:image" content="https://StevenMan27.github.io/Semester_3/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Portal Materi dan Kuis Semester 3 dengan logo S3 Liquid Glass, 8 Mata Kuliah, 105 Week, 5 Level Kuis, dan 100 Bahasa"
+    />
+
+    <!-- Twitter / X Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Portal Materi &amp; Kuis Semester 3" />
+    <meta
+      name="twitter:description"
+      content="8 mata kuliah Semester 3, 105 minggu aktif, kuis 5 level anti-typo dengan pembahasan lengkap, direct download modul, 15 tema Liquid Glass, dan 100 bahasa."
+    />
+    <meta name="twitter:image" content="https://StevenMan27.github.io/Semester_3/images/og-image.jpg" />
+
+    <!-- Non-blocking typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    />
+
+    <!-- Zero-FOUC Theme Initialization (15 Themes) -->
+    <script>
+      (function () {
+        var DARK = {
+          'midnight-azure': 1,
+          'obsidian-noir': 1,
+          'deep-forest': 1,
+          'crimson-velvet': 1,
+          'indigo-dusk': 1
+        };
+        var VALID = {
+          'glacier-light': '#F8FAFC',
+          'midnight-azure': '#070D19',
+          'alabaster-pure': '#F7F7F8',
+          'obsidian-noir': '#09090B',
+          'emerald-botanical': '#F4FBF7',
+          'deep-forest': '#06140F',
+          'amber-sunlight': '#FFFDF7',
+          'terracotta-clay': '#FDF8F5',
+          'rose-quartz': '#FFF8FA',
+          'crimson-velvet': '#14070B',
+          'teal-ocean': '#F3FBFC',
+          'indigo-dusk': '#0B0D1F',
+          'lavender-mist': '#FAF8FF',
+          'nordic-slate': '#F5F7FA',
+          'matcha-cream': '#F9FAF2'
+        };
+        try {
+          var saved = localStorage.getItem('sem3_theme_v1');
+          var theme = saved && Object.prototype.hasOwnProperty.call(VALID, saved) ? saved : 'glacier-light';
+          var mode = DARK[theme] ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute('data-color-mode', mode);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', VALID[theme]);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'glacier-light');
+          document.documentElement.setAttribute('data-color-mode', 'light');
+        }
+      })();
+    </script>
+
+    <!-- GitHub Pages SPA Redirect Decoder -->
+    <script>
+      (function (l) {
+        if (l.search && l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) { return s.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

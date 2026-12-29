@@ -1,0 +1,45 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-gh-pages/
+dist-azure/
+.vite/
+*.local
+*.tsbuildinfo
+
+# Nested third-party git metadata (cannot be tracked as regular dirs; CCNA pack is 117.30 MB > 100 MB GitHub limit)
+CERTAN - Pengenalan Kecerdasan Buatan/Week 1/Teori/30-days-of-python/.git/
+JARKOM - Jaringan Komputer/Week 3/Praktikum/Sesi 1/CCNA-1-Lab-v7/.git/
+PBO - Pemrograman Berorientasi Objek/Week 5/Teori/pbo-trpl-2026/.git/
+
+# Original raw course source folders (read-only local archive; 1.15 GB incl. Canva PNG/SVG dumps)
+# Curated unique downloadable modules live in public/modules/ (338.46 MB, 0 files > 50 MB)
+ALSTRUDAT - Algoritma dan Struktur Data/
+CERTAN - Pengenalan Kecerdasan Buatan/
+ING II - Bahasa Inggris II/
+JARKOM - Jaringan Komputer/
+LOGIN - Logika Informatika/
+PAP - Perancangan Antarmuka Pengguna/
+PBO - Pemrograman Berorientasi Objek/
+SBD - Sistem Basis Data/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Testing artifacts
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Temporary build caches
+.cache/
+tmp/

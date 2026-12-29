@@ -1,0 +1,89 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const ALL_THEME_IDS = [
+  'glacier-light',
+  'midnight-azure',
+  'alabaster-pure',
+  'obsidian-noir',
+  'emerald-botanical',
+  'deep-forest',
+  'amber-sunlight',
+  'terracotta-clay',
+  'rose-quartz',
+  'crimson-velvet',
+  'teal-ocean',
+  'indigo-dusk',
+  'lavender-mist',
+  'nordic-slate',
+  'matcha-cream',
+];
+
+test.describe('15 Themes, Mobile Bottom Bar & Error State SVGs', () => {
+  test('all 15 themes apply via localStorage with zero FOUC on reload', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    for (const id of ALL_THEME_IDS) {
+      await page.evaluate((themeId) => {
+        localStorage.setItem('sem3_theme_v1', themeId);
+      }, id);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      const active = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+      expect(active, `Theme ${id} should apply immediately from localStorage`).toBe(id);
+    }
+  });
+
+  test('mobile 390px renders floating bottom pill bar (5 items) with zero overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    const bottomNav = page.locator('nav[aria-label="Navigasi utama bawah"]');
+    await expect(bottomNav).toBeVisible();
+    const links = bottomNav.locator('a');
+    await expect(links).toHaveCount(5);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test('404 route shows animated SVG compass and working search bar', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/halaman-yang-pasti-tidak-ada', { waitUntil: 'networkidle' });
+    await expect(page.getByText('404 · HALAMAN TIDAK DITEMUKAN')).toBeVisible();
+    await expect(page.locator('main svg').first()).toBeVisible();
+    await expect(page.locator('main').getByRole('search')).toBeVisible();
+  });
+
+  test('all 5 dark themes and 4 representative light themes pass axe-core WCAG AA contrast', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Run multi-theme contrast sweep once on desktop');
+    const sampleThemes = [
+      'midnight-azure',
+      'obsidian-noir',
+      'deep-forest',
+      'crimson-velvet',
+      'indigo-dusk',
+      'emerald-botanical',
+      'amber-sunlight',
+      'terracotta-clay',
+      'matcha-cream',
+    ];
+    await page.goto('/', { waitUntil: 'networkidle' });
+    for (const id of sampleThemes) {
+      await page.evaluate((themeId) => {
+        localStorage.setItem('sem3_theme_v1', themeId);
+      }, id);
+      await page.reload({ waitUntil: 'networkidle' });
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2aa'])
+        .analyze();
+      const contrastFails = results.violations.filter((v) => v.id === 'color-contrast');
+      expect(
+        contrastFails,
+        `Contrast violation on theme ${id}: ${contrastFails.map((v) => v.nodes.map((n) => n.html).join(', ')).join(' | ')}`,
+      ).toEqual([]);
+    }
+  });
+});

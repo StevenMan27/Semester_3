@@ -1,0 +1,170 @@
+import type { ThemeDefinition, ThemeId } from '../../types';
+
+export const THEME_STORAGE_KEY = 'sem3_theme_v1';
+export const DEFAULT_THEME_ID: ThemeId = 'glacier-light';
+
+export const THEMES: ThemeDefinition[] = [
+  {
+    id: 'glacier-light',
+    name: 'Glacier Light',
+    tagline: 'Mode terang default dengan aksen biru langit dan kaca es jernih',
+    mode: 'light',
+    group: 'base',
+    themeColorMeta: '#F8FAFC',
+    shikiTheme: 'github-light',
+    swatches: ['#FFFFFF', '#2563EB', '#111827'],
+  },
+  {
+    id: 'midnight-azure',
+    name: 'Midnight Azure',
+    tagline: 'Mode gelap biru safir dalam dengan kilau frost lembut',
+    mode: 'dark',
+    group: 'base',
+    themeColorMeta: '#070D19',
+    shikiTheme: 'github-dark-dimmed',
+    swatches: ['#0F172A', '#60A5FA', '#38BDF8'],
+  },
+  {
+    id: 'alabaster-pure',
+    name: 'Alabaster Pure',
+    tagline: 'Monokrom putih berdimensi crystal glass minimalis',
+    mode: 'light',
+    group: 'monochrome',
+    themeColorMeta: '#F7F7F8',
+    shikiTheme: 'github-light',
+    swatches: ['#FFFFFF', '#52525B', '#111113'],
+  },
+  {
+    id: 'obsidian-noir',
+    name: 'Obsidian Noir',
+    tagline: 'Monokrom hitam obsidian dengan smoked glass perak',
+    mode: 'dark',
+    group: 'monochrome',
+    themeColorMeta: '#09090B',
+    shikiTheme: 'github-dark-dimmed',
+    swatches: ['#141417', '#A1A1AA', '#FAFAFA'],
+  },
+  {
+    id: 'emerald-botanical',
+    name: 'Emerald Botanical',
+    tagline: 'Hijau zamrud segar dengan bayangan botani halus',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#F4FBF7',
+    shikiTheme: 'github-light',
+    swatches: ['#ECFDF5', '#047857', '#064E3B'],
+  },
+  {
+    id: 'deep-forest',
+    name: 'Deep Forest',
+    tagline: 'Hijau hutan gelap tenang untuk sesi belajar malam',
+    mode: 'dark',
+    group: 'editorial',
+    themeColorMeta: '#06140F',
+    shikiTheme: 'github-dark-dimmed',
+    swatches: ['#0D211A', '#10B981', '#34D399'],
+  },
+  {
+    id: 'amber-sunlight',
+    name: 'Amber Sunlight',
+    tagline: 'Emas hangat ramah mata untuk membaca modul panjang',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#FFFDF7',
+    shikiTheme: 'github-light',
+    swatches: ['#FEF3C7', '#B45309', '#451A03'],
+  },
+  {
+    id: 'terracotta-clay',
+    name: 'Terracotta Clay',
+    tagline: 'Terakota editorial hangat bernuansa kertas akademis',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#FDF8F5',
+    shikiTheme: 'github-light',
+    swatches: ['#FFEDD5', '#C2410C', '#431407'],
+  },
+  {
+    id: 'rose-quartz',
+    name: 'Rose Quartz',
+    tagline: 'Mawar lembut dengan kontras teks tegas dan bersih',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#FFF8FA',
+    shikiTheme: 'github-light',
+    swatches: ['#FFE4E6', '#BE123C', '#4C0519'],
+  },
+  {
+    id: 'crimson-velvet',
+    name: 'Crimson Velvet',
+    tagline: 'Merah velvet gelap dengan pantulan kaca spekular hangat',
+    mode: 'dark',
+    group: 'editorial',
+    themeColorMeta: '#14070B',
+    shikiTheme: 'github-dark-dimmed',
+    swatches: ['#220D14', '#FB7185', '#FDA4AF'],
+  },
+  {
+    id: 'teal-ocean',
+    name: 'Teal Ocean',
+    tagline: 'Biru-hijau samudra jernih dan seimbang',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#F3FBFC',
+    shikiTheme: 'github-light',
+    swatches: ['#CCFBF1', '#0F766E', '#083344'],
+  },
+  {
+    id: 'indigo-dusk',
+    name: 'Indigo Dusk',
+    tagline: 'Nila senja kalem tanpa cahaya neon berlebih',
+    mode: 'dark',
+    group: 'editorial',
+    themeColorMeta: '#0B0D1F',
+    shikiTheme: 'github-dark-dimmed',
+    swatches: ['#141833', '#818CF8', '#A5B4FC'],
+  },
+  {
+    id: 'lavender-mist',
+    name: 'Lavender Mist',
+    tagline: 'Lavendel pastel lembut berbalut kaca cair terang',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#FAF8FF',
+    shikiTheme: 'github-light',
+    swatches: ['#EDE9FE', '#6D28D9', '#2E1065'],
+  },
+  {
+    id: 'nordic-slate',
+    name: 'Nordic Slate',
+    tagline: 'Abu Nordik netral yang fokus pada bacaan teknis',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#F5F7FA',
+    shikiTheme: 'github-light',
+    swatches: ['#E2E8F0', '#334155', '#0F172A'],
+  },
+  {
+    id: 'matcha-cream',
+    name: 'Matcha Cream',
+    tagline: 'Teh hijau hangat lembut untuk kenyamanan mata jangka panjang',
+    mode: 'light',
+    group: 'editorial',
+    themeColorMeta: '#F9FAF2',
+    shikiTheme: 'github-light',
+    swatches: ['#ECFCCB', '#4D7C0F', '#273A12'],
+  },
+];
+
+export const THEME_MAP: Record<ThemeId, ThemeDefinition> = THEMES.reduce(
+  (acc, item) => {
+    acc[item.id] = item;
+    return acc;
+  },
+  {} as Record<ThemeId, ThemeDefinition>,
+);
+
+export function isValidThemeId(value: string | null): value is ThemeId {
+  if (!value) return false;
+  return Object.prototype.hasOwnProperty.call(THEME_MAP, value);
+}
