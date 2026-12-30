@@ -18,7 +18,7 @@ export function SettingsSheet({
   const reduced = useReducedMotion();
   const { themeId, setTheme } = useTheme();
   const { languages, currentCode, currentMeta, setLanguage, isSwitching } = useLanguage();
-  const [themeTab, setThemeTab] = useState<'all' | 'light' | 'dark'>('all');
+  const [themeTab, setThemeTab] = useState<'all' | 'light' | 'sunset' | 'dark'>('all');
   const [mobileSection, setMobileSection] = useState<'themes' | 'languages'>('themes');
   const [langQuery, setLangQuery] = useState('');
 
@@ -46,7 +46,7 @@ export function SettingsSheet({
 
   const filteredThemes = useMemo(() => {
     if (themeTab === 'all') return THEMES;
-    return THEMES.filter((item) => item.mode === themeTab);
+    return THEMES.filter((item) => item.mood === themeTab);
   }, [themeTab]);
 
   const filteredLanguages = useMemo(() => {
@@ -151,7 +151,7 @@ export function SettingsSheet({
                 }}
               >
                 <Palette size={14} aria-hidden="true" />
-                Tema (15)
+                Tema ({THEMES.length})
               </button>
               <button
                 role="tab"
@@ -192,15 +192,16 @@ export function SettingsSheet({
                   <MoodToggle />
                 </div>
 
-                {/* Filter mode tabs */}
+                {/* Filter mode tabs: All (24) | Light (10) | Sunset (4) | Dark (10) */}
                 <div
-                  className="mb-3 grid shrink-0 grid-cols-3 gap-1.5 rounded-xl p-1"
+                  className="mb-3 grid shrink-0 grid-cols-4 gap-1 rounded-xl p-1"
                   style={{ background: 'var(--bg-subtle)' }}
                 >
                   {(
                     [
-                      ['all', 'Semua (15)'],
+                      ['all', `Semua (${THEMES.length})`],
                       ['light', t('settings.lightMode')],
+                      ['sunset', t('settings.sunsetMode')],
                       ['dark', t('settings.darkMode')],
                     ] as const
                   ).map(([id, label]) => {
@@ -210,7 +211,7 @@ export function SettingsSheet({
                         key={id}
                         type="button"
                         onClick={() => setThemeTab(id)}
-                        className="min-h-[36px] rounded-lg px-2 text-xs font-semibold transition-colors"
+                        className="min-h-[36px] rounded-lg px-1.5 text-[11px] font-semibold transition-colors sm:text-xs"
                         style={{
                           background: active ? 'var(--bg-surface)' : 'transparent',
                           color: active ? 'var(--text-primary)' : 'var(--text-secondary)',

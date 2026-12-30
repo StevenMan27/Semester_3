@@ -1,27 +1,38 @@
 export type ThemeId =
   | 'glacier-light'
-  | 'midnight-azure'
   | 'alabaster-pure'
-  | 'obsidian-noir'
   | 'emerald-botanical'
-  | 'deep-forest'
-  | 'amber-sunlight'
-  | 'terracotta-clay'
   | 'rose-quartz'
-  | 'crimson-velvet'
   | 'teal-ocean'
-  | 'indigo-dusk'
   | 'lavender-mist'
   | 'nordic-slate'
-  | 'matcha-cream';
+  | 'matcha-cream'
+  | 'sky-mint'
+  | 'pearl-lilac'
+  | 'amber-sunlight'
+  | 'terracotta-clay'
+  | 'coral-dusk'
+  | 'peach-horizon'
+  | 'midnight-azure'
+  | 'obsidian-noir'
+  | 'deep-forest'
+  | 'crimson-velvet'
+  | 'indigo-dusk'
+  | 'abyssal-teal'
+  | 'espresso-roast'
+  | 'plum-velvet'
+  | 'moss-night'
+  | 'steel-carbon';
 
 export type ColorMode = 'light' | 'dark';
+export type ThemeMood = 'light' | 'sunset' | 'dark';
 
 export interface ThemeDefinition {
   id: ThemeId;
   name: string;
   tagline: string;
   mode: ColorMode;
+  mood: ThemeMood;
   group: 'base' | 'monochrome' | 'editorial';
   themeColorMeta: string;
   shikiTheme: 'github-light' | 'github-dark-dimmed';

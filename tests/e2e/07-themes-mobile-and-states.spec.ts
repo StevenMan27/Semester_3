@@ -3,20 +3,29 @@ import AxeBuilder from '@axe-core/playwright';
 
 const ALL_THEME_IDS = [
   'glacier-light',
-  'midnight-azure',
   'alabaster-pure',
-  'obsidian-noir',
   'emerald-botanical',
-  'deep-forest',
-  'amber-sunlight',
-  'terracotta-clay',
   'rose-quartz',
-  'crimson-velvet',
   'teal-ocean',
-  'indigo-dusk',
   'lavender-mist',
   'nordic-slate',
   'matcha-cream',
+  'sky-mint',
+  'pearl-lilac',
+  'amber-sunlight',
+  'terracotta-clay',
+  'coral-dusk',
+  'peach-horizon',
+  'midnight-azure',
+  'obsidian-noir',
+  'deep-forest',
+  'crimson-velvet',
+  'indigo-dusk',
+  'abyssal-teal',
+  'espresso-roast',
+  'plum-velvet',
+  'moss-night',
+  'steel-carbon',
 ];
 
 test.describe('15 Themes, Mobile Bottom Bar & Error State SVGs', () => {
@@ -69,9 +78,9 @@ test.describe('15 Themes, Mobile Bottom Bar & Error State SVGs', () => {
     const bodyOverflowOpen = await page.evaluate(() => document.body.style.overflow);
     expect(bodyOverflowOpen).toBe('hidden');
 
-    // Verify all 15 themes exist inside modal
+    // Verify all 24 themes exist inside modal (10 Light, 4 Sunset, 10 Dark)
     const themeButtons = dialog.locator('section[aria-labelledby="settings-themes-heading"] button[aria-pressed]');
-    await expect(themeButtons).toHaveCount(15);
+    await expect(themeButtons).toHaveCount(24);
 
     // Verify 3-state celestial MoodToggle switches theme cleanly
     await dialog.getByTestId('mood-toggle-sunset').click();
@@ -90,18 +99,26 @@ test.describe('15 Themes, Mobile Bottom Bar & Error State SVGs', () => {
     expect(bodyOverflowClosed).toBe('');
   });
 
-  test('all 5 dark themes and 4 representative light themes pass axe-core WCAG AA contrast', async ({ page, isMobile }) => {
+  test('all 10 dark, 4 sunset, and 2 new light themes pass axe-core WCAG AA contrast', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Run multi-theme contrast sweep once on desktop');
+    test.setTimeout(90000);
     const sampleThemes = [
+      'sky-mint',
+      'pearl-lilac',
+      'amber-sunlight',
+      'terracotta-clay',
+      'coral-dusk',
+      'peach-horizon',
       'midnight-azure',
       'obsidian-noir',
       'deep-forest',
       'crimson-velvet',
       'indigo-dusk',
-      'emerald-botanical',
-      'amber-sunlight',
-      'terracotta-clay',
-      'matcha-cream',
+      'abyssal-teal',
+      'espresso-roast',
+      'plum-velvet',
+      'moss-night',
+      'steel-carbon',
     ];
     await page.goto('/', { waitUntil: 'networkidle' });
     for (const id of sampleThemes) {

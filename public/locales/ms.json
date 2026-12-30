@@ -24,14 +24,15 @@
     "hint": "Klik di luar untuk menutup otomatis."
   },
   "settings": {
-    "subtitle": "Satu panel untuk 15 tema warna Liquid Glass dan Top 100 bahasa dunia.",
-    "themesHeading": "Tema Warna (15 Tema)",
-    "lightMode": "Terang (10)",
-    "darkMode": "Gelap (5)",
-    "quickToggle": "Ganti Mode Terang / Gelap",
+    "subtitle": "One panel for 24 Liquid Glass color themes (10 Light, 4 Sunset, 10 Dark) and the Top 100 world languages.",
+    "themesHeading": "Color Themes (24 Themes)",
+    "lightMode": "Light (10)",
+    "darkMode": "Dark (10)",
+    "quickToggle": "Toggle Light / Sunset / Dark Mode",
     "languageHeading": "Bahasa Portal (Top 100)",
     "languageSearchPlaceholder": "Cari nama bahasa atau kode ISO...",
-    "noLanguageMatch": "Bahasa tidak ditemukan."
+    "noLanguageMatch": "Bahasa tidak ditemukan.",
+    "sunsetMode": "Sunset (4)"
   },
   "hero": {
     "titleLine": "Portal Bahan & Kuiz Semester 3",

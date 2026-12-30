@@ -24,18 +24,19 @@
     "hint": "Klik di luar untuk menutup otomatis."
   },
   "settings": {
-    "subtitle": "Satu panel untuk 15 tema warna Liquid Glass dan Top 100 bahasa dunia.",
-    "themesHeading": "Tema Warna (15 Tema)",
+    "subtitle": "Satu panel untuk 24 tema warna Liquid Glass (10 Terang, 4 Senja, 10 Gelap) dan Top 100 bahasa dunia.",
+    "themesHeading": "Tema Warna (24 Tema)",
     "lightMode": "Terang (10)",
-    "darkMode": "Gelap (5)",
-    "quickToggle": "Ganti Mode Terang / Gelap",
+    "sunsetMode": "Senja (4)",
+    "darkMode": "Gelap (10)",
+    "quickToggle": "Ganti Mode Terang / Senja / Gelap",
     "languageHeading": "Bahasa Portal (Top 100)",
     "languageSearchPlaceholder": "Cari nama bahasa atau kode ISO...",
     "noLanguageMatch": "Bahasa tidak ditemukan."
   },
   "hero": {
     "titleLine": "Portal Materi & Kuis Semester 3",
-    "description": "Akses terstruktur 8 mata kuliah Semester 3 (105 minggu aktif), pemisahan tegas Teori dan Praktikum, unduhan file modul asli satu klik, kuis 5 level tanpa toleransi typo, dan 15 tema Liquid Glass.",
+    "description": "Akses terstruktur 8 mata kuliah Semester 3 (105 minggu aktif), pemisahan tegas Teori dan Praktikum, unduhan file modul asli satu klik, kuis 5 level tanpa toleransi typo, dan 24 tema Liquid Glass.",
     "ctaCourses": "Jelajahi 8 Mata Kuliah",
     "ctaQuiz": "Mulai Kuis Sekarang",
     "panelTitle": "Ringkasan Arsip Semester 3",

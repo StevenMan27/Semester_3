@@ -24,18 +24,19 @@
     "hint": "Click outside to close automatically."
   },
   "settings": {
-    "subtitle": "One panel for 15 Liquid Glass color themes and the Top 100 world languages.",
-    "themesHeading": "Color Themes (15 Themes)",
+    "subtitle": "One panel for 24 Liquid Glass color themes (10 Light, 4 Sunset, 10 Dark) and the Top 100 world languages.",
+    "themesHeading": "Color Themes (24 Themes)",
     "lightMode": "Light (10)",
-    "darkMode": "Dark (5)",
-    "quickToggle": "Toggle Light / Dark Mode",
+    "darkMode": "Dark (10)",
+    "quickToggle": "Toggle Light / Sunset / Dark Mode",
     "languageHeading": "Portal Language (Top 100)",
     "languageSearchPlaceholder": "Search language name or ISO code...",
-    "noLanguageMatch": "Language not found."
+    "noLanguageMatch": "Language not found.",
+    "sunsetMode": "Sunset (4)"
   },
   "hero": {
     "titleLine": "Portail des Cours et Quiz Semestre 3",
-    "description": "Structured access to 8 Semester 3 courses (105 active weeks), clear separation between Theory and Practice guides, one-click original module downloads, strict 5-level quizzes, and 15 Liquid Glass themes.",
+    "description": "Structured access to 8 Semester 3 courses (105 active weeks), clear separation between Theory and Practice guides, one-click original module downloads, strict 5-level quizzes, and 24 Liquid Glass themes.",
     "ctaCourses": "Parcourir les 8 Cours",
     "ctaQuiz": "Démarrer le Quiz",
     "panelTitle": "Semester 3 Archive Summary",

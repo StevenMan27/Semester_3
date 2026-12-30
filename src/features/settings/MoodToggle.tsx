@@ -1,9 +1,9 @@
 import { useId, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import type { ThemeId } from '../../types';
+import type { ThemeId, ThemeMood } from '../../types';
 import { useTheme } from '../theme/ThemeProvider';
 
-export type MoodValue = 'light' | 'sunset' | 'dark';
+export type MoodValue = ThemeMood;
 
 const MOODS: Array<{ id: MoodValue; label: string }> = [
   { id: 'light', label: 'Siang (Terang)' },
@@ -11,30 +11,21 @@ const MOODS: Array<{ id: MoodValue; label: string }> = [
   { id: 'dark', label: 'Malam (Gelap)' },
 ];
 
-function resolveMoodFromTheme(themeId: ThemeId, colorMode: 'light' | 'dark'): MoodValue {
-  if (colorMode === 'dark') return 'dark';
-  if (themeId === 'amber-sunlight' || themeId === 'terracotta-clay') return 'sunset';
-  return 'light';
-}
-
 export function MoodToggle() {
-  const { themeId, colorMode, setTheme } = useTheme();
+  const { themeId, theme, setTheme } = useTheme();
   const reduced = useReducedMotion();
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const lastLightRef = useRef<ThemeId>(
-    colorMode === 'light' && themeId !== 'amber-sunlight' ? themeId : 'glacier-light',
-  );
-  const lastDarkRef = useRef<ThemeId>(colorMode === 'dark' ? themeId : 'midnight-azure');
+  const lastLightRef = useRef<ThemeId>(theme.mood === 'light' ? themeId : 'glacier-light');
+  const lastSunsetRef = useRef<ThemeId>(theme.mood === 'sunset' ? themeId : 'amber-sunlight');
+  const lastDarkRef = useRef<ThemeId>(theme.mood === 'dark' ? themeId : 'midnight-azure');
 
-  if (colorMode === 'light' && themeId !== 'amber-sunlight' && themeId !== 'terracotta-clay') {
-    lastLightRef.current = themeId;
-  } else if (colorMode === 'dark') {
-    lastDarkRef.current = themeId;
-  }
+  if (theme.mood === 'light') lastLightRef.current = themeId;
+  else if (theme.mood === 'sunset') lastSunsetRef.current = themeId;
+  else lastDarkRef.current = themeId;
 
-  const mood = resolveMoodFromTheme(themeId, colorMode);
+  const mood: MoodValue = theme.mood;
   const activeIndex = mood === 'light' ? 0 : mood === 'sunset' ? 1 : 2;
   const knobOffsetX = activeIndex * 46;
 
@@ -42,9 +33,9 @@ export function MoodToggle() {
     if (next === 'light') {
       setTheme(lastLightRef.current);
     } else if (next === 'sunset') {
-      setTheme('amber-sunlight');
+      setTheme(lastSunsetRef.current);
     } else {
-      setTheme(colorMode === 'dark' ? themeId : lastDarkRef.current);
+      setTheme(lastDarkRef.current);
     }
     if (moveFocus) {
       const idx = MOODS.findIndex((m) => m.id === next);
