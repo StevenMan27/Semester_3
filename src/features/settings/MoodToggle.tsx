@@ -115,7 +115,7 @@ export function MoodToggle() {
       aria-label="Mode suasana warna"
       onKeyDown={handleKeyDown}
       data-mood={mood}
-      className="relative inline-flex h-[46px] w-[142px] shrink-0 items-center rounded-full p-[3px] select-none"
+      className="relative inline-flex h-[46px] w-[142px] shrink-0 items-center rounded-full p-[4px] select-none"
       style={{
         background: trackBg,
         border: `1.5px solid ${trackBorder}`,
@@ -156,7 +156,7 @@ export function MoodToggle() {
         </defs>
       </svg>
 
-      {/* Sliding Celestial Knob */}
+      {/* Sliding Celestial Knob (true 36x36 circle centered inside 46px track) */}
       <motion.span
         aria-hidden="true"
         animate={{ x: knobOffsetX }}
@@ -165,7 +165,7 @@ export function MoodToggle() {
             ? { duration: 0.01 }
             : { type: 'spring', stiffness: 360, damping: 28, mass: 0.7 }
         }
-        className="pointer-events-none absolute top-[3px] left-[3px] z-10 flex h-[37px] w-[41px] items-center justify-center rounded-full"
+        className="pointer-events-none absolute top-[4px] left-[4px] z-10 flex h-[36px] w-[36px] items-center justify-center rounded-full"
         style={{
           background: knobBg,
           border: `1.2px solid ${knobBorder}`,

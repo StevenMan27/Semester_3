@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, Save } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Save, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { QuizQuestion, SavedQuizSession, UserAnswerPayload } from '../types';
 import { getQuestionsByIds, QUIZ_LEVELS } from '../data/quizzes/quizBank';
@@ -29,12 +29,56 @@ export default function QuizPlayPage() {
   );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [shieldActive, setShieldActive] = useState(false);
+  const [focusLossCount, setFocusLossCount] = useState(0);
 
   useEffect(() => {
     const loaded = sessionId ? loadQuizSessionById(sessionId) : null;
     setSession(loaded);
     setCurrentIndex(0);
   }, [sessionId]);
+
+  useEffect(() => {
+    const isEditable = (target: EventTarget | null) =>
+      target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+
+    const triggerShield = () => {
+      setShieldActive(true);
+      setFocusLossCount((c) => c + 1);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) triggerShield();
+    };
+    const onBlur = () => {
+      triggerShield();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      if (e.key === 'PrintScreen') {
+        e.preventDefault();
+        navigator.clipboard?.writeText('').catch(() => {});
+        triggerShield();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && ['p', 's', 'u'].includes(key)) {
+        e.preventDefault();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && ['c', 'a', 'x'].includes(key) && !isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', onBlur);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', onBlur);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   const questions = useMemo(
     () => (session ? getQuestionsByIds(session.questionIds) : []),
@@ -154,9 +198,20 @@ export default function QuizPlayPage() {
               {session.title}
             </h1>
           </div>
-          <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--success-fg)' }}>
-            <Save size={15} aria-hidden="true" />
-            <span>{t('quiz.savedLocal')}</span>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            {focusLossCount > 0 && (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1"
+                style={{ background: 'var(--warning-bg)', color: 'var(--warning-fg)' }}
+              >
+                <ShieldAlert size={13} aria-hidden="true" />
+                Peringatan fokus: {focusLossCount}
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--success-fg)' }}>
+              <Save size={15} aria-hidden="true" />
+              <span>{t('quiz.savedLocal')}</span>
+            </span>
           </div>
         </div>
 
@@ -202,8 +257,55 @@ export default function QuizPlayPage() {
         </nav>
       </header>
 
-      {/* Active Question Card (NO answer key or explanation rendered here) */}
-      <section className="solid-card rounded-[24px] p-5 md:p-8" data-testid="quiz-question-card">
+      {/* Active Question Card (NO answer key or explanation rendered here; protected against copy/print/blur) */}
+      <section
+        className="quiz-protected solid-card relative rounded-[24px] p-5 md:p-8"
+        data-testid="quiz-question-card"
+        data-nosnippet
+        translate="no"
+        onCopy={(e) => {
+          if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
+            e.preventDefault();
+          }
+        }}
+        onCut={(e) => {
+          if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
+            e.preventDefault();
+          }
+        }}
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
+      >
+        {shieldActive && (
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-label="Mode Fokus Kuis"
+            className="absolute inset-0 z-30 flex flex-col items-center justify-center rounded-[24px] p-6 text-center"
+            style={{
+              background: 'var(--bg-surface)',
+              backdropFilter: 'blur(18px)',
+              WebkitBackdropFilter: 'blur(18px)',
+              opacity: 0.98,
+            }}
+          >
+            <span
+              className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl"
+              style={{ background: 'var(--warning-bg)', color: 'var(--warning-fg)' }}
+            >
+              <ShieldAlert size={24} aria-hidden="true" />
+            </span>
+            <h3 className="text-lg font-extrabold" style={{ color: 'var(--text-primary)' }}>
+              Mode Fokus Kuis Aktif
+            </h3>
+            <p className="mt-1.5 max-w-md text-xs md:text-sm" style={{ color: 'var(--text-secondary)' }}>
+              Layar kuis disembunyikan sementara karena Anda berpindah tab, kehilangan fokus jendela, atau menekan tombol PrintScreen. Kerjakan dengan kemampuan sendiri untuk hasil belajar terbaik.
+            </p>
+            <Button variant="primary" className="mt-5" onClick={() => setShieldActive(false)}>
+              Lanjutkan Kuis
+            </Button>
+          </div>
+        )}
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge variant="info">
             {currentQuestion.kind === 'mcq_concept'

@@ -99,7 +99,7 @@ export function SettingsSheet({
                 : { opacity: 0, transform: 'translateY(10px) scale(0.96)' }
             }
             transition={{ duration: reduced ? 0.01 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-surface relative z-10 flex max-h-[84dvh] w-full max-w-[420px] flex-col overflow-hidden rounded-[26px] md:h-[min(600px,82dvh)] md:max-w-[820px]"
+            className="glass-surface relative z-10 flex max-h-[78dvh] w-full max-w-[400px] flex-col overflow-hidden rounded-[24px] md:h-[min(600px,82dvh)] md:max-h-[82dvh] md:max-w-[820px] md:rounded-[26px]"
             style={{ background: 'var(--bg-surface)' }}
             data-lenis-prevent
           >

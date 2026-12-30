@@ -233,3 +233,22 @@
   margin-inline: auto;
   padding-inline: clamp(16px, 3vw, 32px);
 }
+
+/* Quiz anti-copy / anti-print protection */
+.quiz-protected {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.quiz-protected input,
+.quiz-protected textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media print {
+  .quiz-protected {
+    display: none !important;
+  }
+}
