@@ -57,6 +57,39 @@ test.describe('15 Themes, Mobile Bottom Bar & Error State SVGs', () => {
     await expect(page.locator('main').getByRole('search')).toBeVisible();
   });
 
+  test('centered Settings modal shows 15 themes, MoodToggle (Siang/Senja/Malam), and locks body scroll', async ({ page, isMobile }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const activeHeader = isMobile ? page.locator('header').nth(1) : page.locator('header').first();
+    await activeHeader.getByRole('button', { name: /Pengaturan Tema & Bahasa/i }).click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    // Verify body scroll lock active
+    const bodyOverflowOpen = await page.evaluate(() => document.body.style.overflow);
+    expect(bodyOverflowOpen).toBe('hidden');
+
+    // Verify all 15 themes exist inside modal
+    const themeButtons = dialog.locator('section[aria-labelledby="settings-themes-heading"] button[aria-pressed]');
+    await expect(themeButtons).toHaveCount(15);
+
+    // Verify 3-state celestial MoodToggle switches theme cleanly
+    await dialog.getByTestId('mood-toggle-sunset').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'amber-sunlight');
+
+    await dialog.getByTestId('mood-toggle-dark').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'midnight-azure');
+
+    await dialog.getByTestId('mood-toggle-light').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'glacier-light');
+
+    // Close and verify body scroll restored
+    await dialog.getByRole('button', { name: /Tutup pengaturan/i }).click();
+    await expect(dialog).toBeHidden();
+    const bodyOverflowClosed = await page.evaluate(() => document.body.style.overflow);
+    expect(bodyOverflowClosed).toBe('');
+  });
+
   test('all 5 dark themes and 4 representative light themes pass axe-core WCAG AA contrast', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Run multi-theme contrast sweep once on desktop');
     const sampleThemes = [

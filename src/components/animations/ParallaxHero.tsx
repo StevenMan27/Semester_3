@@ -8,22 +8,39 @@ gsap.registerPlugin(ScrollTrigger);
 export function ParallaxHero({ children, className = '' }: { children: ReactNode; className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !containerRef.current || !bgRef.current) return;
+    if (prefersReduced || !containerRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.to(bgRef.current, {
-        yPercent: 22,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.4,
-        },
-      });
+      if (bgRef.current) {
+        gsap.to(bgRef.current, {
+          yPercent: 34,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.35,
+          },
+        });
+      }
+      if (contentRef.current) {
+        gsap.to(contentRef.current, {
+          y: 96,
+          scale: 0.96,
+          opacity: 0.18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.35,
+          },
+        });
+      }
     }, containerRef);
 
     return () => ctx.revert();
@@ -34,7 +51,7 @@ export function ParallaxHero({ children, className = '' }: { children: ReactNode
       <div
         ref={bgRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden will-change-transform"
       >
         <div
           className="absolute -top-24 end-[4%] h-[380px] w-[420px] rounded-[42px] opacity-80"
@@ -51,7 +68,9 @@ export function ParallaxHero({ children, className = '' }: { children: ReactNode
           }}
         />
       </div>
-      {children}
+      <div ref={contentRef} className="relative z-10 origin-top will-change-[transform,opacity]">
+        {children}
+      </div>
     </section>
   );
 }

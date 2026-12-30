@@ -1,17 +1,15 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { SlidersHorizontal } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { resolveStaticUrl } from '../../utils/baseUrl';
 import { CssSearchBar } from '../../features/search/CssSearchBar';
 import { SettingsSheet } from '../../features/settings/SettingsSheet';
-import { useTheme } from '../../features/theme/ThemeProvider';
 import { LiquidGooeyNav } from './LiquidGooeyNav';
 
 export function FloatingNavbar() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const { theme } = useTheme();
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const hideMobileBottomBar = pathname.startsWith('/quiz/play/');
@@ -63,24 +61,15 @@ export function FloatingNavbar() {
               type="button"
               onClick={() => setSettingsOpen(true)}
               aria-label={t('nav.settingsTitle')}
-              className="btn-press inline-flex h-[44px] shrink-0 items-center gap-2 rounded-full border px-3.5 text-xs font-bold"
+              title={t('nav.settingsTitle')}
+              className="btn-press inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border transition-transform duration-300 hover:rotate-45"
               style={{
                 background: 'var(--accent-soft-bg)',
                 color: 'var(--accent-soft-fg)',
                 borderColor: 'var(--glass-specular)',
               }}
             >
-              <span className="flex items-center -space-x-1" aria-hidden="true">
-                {theme.swatches.slice(0, 2).map((hex, i) => (
-                  <span
-                    key={`hdr-sw-${i}`}
-                    className="inline-block h-3 w-3 rounded-full border"
-                    style={{ backgroundColor: hex, borderColor: 'rgba(100,116,139,0.5)' }}
-                  />
-                ))}
-              </span>
-              <SlidersHorizontal size={14} aria-hidden="true" />
-              <span>{t('nav.settings')}</span>
+              <Settings size={19} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -109,14 +98,15 @@ export function FloatingNavbar() {
             type="button"
             onClick={() => setSettingsOpen(true)}
             aria-label={t('nav.settingsTitle')}
-            className="btn-press inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border"
+            title={t('nav.settingsTitle')}
+            className="btn-press inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border transition-transform duration-300 hover:rotate-45"
             style={{
               background: 'var(--accent-soft-bg)',
               color: 'var(--accent-soft-fg)',
               borderColor: 'var(--glass-specular)',
             }}
           >
-            <SlidersHorizontal size={18} aria-hidden="true" />
+            <Settings size={19} aria-hidden="true" />
           </button>
         </div>
       </header>

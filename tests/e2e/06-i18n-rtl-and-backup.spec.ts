@@ -11,6 +11,9 @@ test.describe('Multi-Language Top 100, RTL & JSON Backup', () => {
     const activeHeader = isMobile ? page.locator('header').nth(1) : page.locator('header').first();
     await activeHeader.getByRole('button', { name: /Pengaturan Tema & Bahasa/i }).click();
     const dialog = page.getByRole('dialog');
+    if (isMobile) {
+      await dialog.getByRole('tab', { name: /Bahasa \(100\)/i }).click();
+    }
     const langSearch = dialog.locator('input[type="search"], input[type="text"]').first();
     await expect(langSearch).toBeVisible();
 

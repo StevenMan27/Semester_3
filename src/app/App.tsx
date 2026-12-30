@@ -41,7 +41,18 @@ function PortalShell() {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
+    const onScrollLock = (event: Event) => {
+      const custom = event as CustomEvent<boolean>;
+      if (custom.detail) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+    window.addEventListener('sem3-scroll-lock', onScrollLock);
+
     return () => {
+      window.removeEventListener('sem3-scroll-lock', onScrollLock);
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;

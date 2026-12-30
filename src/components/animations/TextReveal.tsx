@@ -22,14 +22,22 @@ export function TextReveal({
         return (
           <motion.span
             key={`${word}-${index}`}
-            initial={reduced ? { opacity: 1 } : { opacity: 0, transform: 'translateY(14px)' }}
-            animate={reduced ? { opacity: 1 } : { opacity: 1, transform: 'translateY(0px)' }}
+            initial={
+              reduced
+                ? { opacity: 1 }
+                : { opacity: 0, transform: 'translateY(28px)', filter: 'blur(4px)' }
+            }
+            animate={
+              reduced
+                ? { opacity: 1 }
+                : { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }
+            }
             transition={{
-              duration: reduced ? 0.01 : 0.42,
-              delay: reduced ? 0 : delayOffset + index * 0.045,
-              ease: [0.23, 1, 0.32, 1],
+              duration: reduced ? 0.01 : 0.78,
+              delay: reduced ? 0 : delayOffset + index * 0.095,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            className="inline-block me-[0.26em]"
+            className="inline-block me-[0.26em] will-change-[transform,opacity]"
             style={isHighlighted ? { color: 'var(--accent)' } : undefined}
           >
             {word}
