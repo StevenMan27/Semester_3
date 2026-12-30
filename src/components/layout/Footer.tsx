@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COURSES } from '../../data/courses.registry';
-import { resolveStaticUrl } from '../../utils/baseUrl';
 import { useTheme } from '../../features/theme/ThemeProvider';
 import { useLanguage } from '../../features/i18n/LanguageContext';
+import { BrandMark } from '../ui/BrandMark';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -19,13 +19,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <img
-                src={resolveStaticUrl('images/logo-s3-primary.jpg')}
-                alt="Logo Semester 3"
-                width={38}
-                height={38}
-                className="h-9 w-9 rounded-[10px] object-cover"
-              />
+              <BrandMark size={38} rounded="rounded-[12px]" />
               <div>
                 <p className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
                   {t('brand.name')}

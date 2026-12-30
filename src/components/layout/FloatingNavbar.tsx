@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { resolveStaticUrl } from '../../utils/baseUrl';
 import { CssSearchBar } from '../../features/search/CssSearchBar';
 import { SettingsSheet } from '../../features/settings/SettingsSheet';
+import { BrandMark } from '../ui/BrandMark';
 import { LiquidGooeyNav } from './LiquidGooeyNav';
 
 export function FloatingNavbar() {
@@ -13,7 +13,6 @@ export function FloatingNavbar() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const hideMobileBottomBar = pathname.startsWith('/quiz/play/');
-  const logoUrl = resolveStaticUrl('images/logo-s3-primary.jpg');
 
   return (
     <>
@@ -32,13 +31,7 @@ export function FloatingNavbar() {
             className="btn-press flex shrink-0 items-center gap-2.5 rounded-full pe-2"
             aria-label={t('brand.name')}
           >
-            <img
-              src={logoUrl}
-              alt="Logo Semester 3"
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-[12px] object-cover"
-            />
+            <BrandMark size={40} rounded="rounded-full" />
             <span className="hidden xl:block">
               <span className="block text-sm font-extrabold leading-tight" style={{ color: 'var(--text-primary)' }}>
                 {t('brand.short')}
@@ -83,13 +76,7 @@ export function FloatingNavbar() {
             className="btn-press shrink-0 rounded-full"
             aria-label={t('brand.name')}
           >
-            <img
-              src={logoUrl}
-              alt="Logo Semester 3"
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-full object-cover"
-            />
+            <BrandMark size={40} rounded="rounded-full" />
           </Link>
 
           <CssSearchBar expandedDefault className="max-w-none flex-1" />

@@ -132,6 +132,14 @@
 .anim-shimmer { animation: s3-shimmer 2s ease-in-out infinite; }
 .anim-drop-glide { animation: s3-drop-glide 1.8s ease-in-out infinite; }
 
+@keyframes s3-wifi-pulse {
+  0%, 100% { opacity: 0.34; }
+  50% { opacity: 1; }
+}
+.anim-wifi-arc-1 { animation: s3-wifi-pulse 2.1s ease-in-out infinite; }
+.anim-wifi-arc-2 { animation: s3-wifi-pulse 2.1s ease-in-out 0.32s infinite; }
+.anim-wifi-arc-3 { animation: s3-wifi-pulse 2.1s ease-in-out 0.64s infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track--left,
   .marquee-track--right {

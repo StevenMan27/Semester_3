@@ -24,7 +24,7 @@ export function BackToTop({ onScrollTop }: { onScrollTop: () => void }) {
 
   if (!visible) return null;
 
-  const r = 21;
+  const r = 20.5;
   const c = 2 * Math.PI * r;
   const offset = c * (1 - progress);
   const bottomClass = pathname.startsWith('/quiz/play/')
@@ -36,11 +36,28 @@ export function BackToTop({ onScrollTop }: { onScrollTop: () => void }) {
       type="button"
       onClick={onScrollTop}
       aria-label={t('nav.backToTop')}
-      className={`btn-press glass-surface fixed end-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full lg:end-6 ${bottomClass}`}
-      style={{ color: 'var(--text-primary)' }}
+      className={`btn-press fixed end-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border-0 p-0 lg:end-6 ${bottomClass}`}
+      style={{
+        background: 'var(--glass-bar-bg)',
+        backdropFilter: 'var(--glass-blur)',
+        WebkitBackdropFilter: 'var(--glass-blur)',
+        boxShadow: 'var(--shadow-elevated)',
+        color: 'var(--text-primary)',
+      }}
     >
-      <svg viewBox="0 0 48 48" width="48" height="48" className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <circle cx="24" cy="24" r={r} fill="none" stroke="var(--border-divider)" strokeWidth="2.5" />
+      <svg
+        viewBox="0 0 48 48"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        <circle
+          cx="24"
+          cy="24"
+          r={r}
+          fill="none"
+          stroke="var(--border-divider)"
+          strokeWidth="2.5"
+        />
         <circle
           cx="24"
           cy="24"
@@ -54,7 +71,7 @@ export function BackToTop({ onScrollTop }: { onScrollTop: () => void }) {
           transform="rotate(-90 24 24)"
         />
       </svg>
-      <ArrowUp size={18} aria-hidden="true" />
+      <ArrowUp size={18} strokeWidth={2.2} aria-hidden="true" />
     </button>
   );
 }
